@@ -7,15 +7,14 @@
   },
   "main": "src/server.ts",
   "scripts": {
-    "start": "node ./www/server.js",
+    "start": "node init && node ./www/server.js",
     "tsc": "npx tsc",
-    "dev": "npx ts-node-dev --respawn --transpileOnly ./src/server.ts",
+    "dev": "node init && npx ts-node-dev --respawn --transpileOnly ./src/server.ts",
     "prod": "npx tsc && node ./www/server.js",
     "clean": "rm -rf www/ || true",
-    "build": "npm run clean && tsc && cp -rf src/config www/config && cp .npmrc www/.npmrc && cp package.json www/package.json && cd www && zip -r Archive.zip . && cd ..",
+    "build": "node init && npm run clean && tsc && cp -rf src/config www/config && cp .npmrc www/.npmrc && cp package.json www/package.json && cd www && zip -r Archive.zip . && cd ..",
     "test": "echo \"Error: no test specified\" && exit 1",
     "deploy": "npm install && npm run build && eb init udagram-api -p '64bit Amazon Linux 2 v5.5.5 running Node.js 14' --region us-east-1 && eb use udagram-dev && eb setenv AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID AWS_BUCKET=$AWS_BUCKET AWS_REGION=$AWS_REGION AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY JWT_SECRET=$JWT_SECRET POSTGRES_DB=$POSTGRES_DB POSTGRES_HOST=$POSTGRES_HOST POSTGRES_PASSWORD=$POSTGRES_PASSWORD POSTGRES_PORT=$POSTGRES_PORT POSTGRES_USERNAME=$POSTGRES_USERNAME PORT=$PORT RDS_PASSWORD=$RDS_PASSWORD RDS_DB=RDS_DB && eb deploy"
-
   },
   "keywords": [],
   "author": "Gabriel Ruttner",
